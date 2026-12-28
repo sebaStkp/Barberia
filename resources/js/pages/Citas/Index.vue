@@ -1,22 +1,22 @@
 <script setup lang="ts">
-import { Head, router, usePoll } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
-import { Search } from 'lucide-vue-next';
-import Button from 'primevue/button';
-import Column from 'primevue/column';
-import DataTable from 'primevue/datatable';
-import DatePicker from 'primevue/datepicker';
-import InputText from 'primevue/inputtext';
-import Select from 'primevue/select';
-import Tag from 'primevue/tag';
-import AppointmentReminderButton from '@/components/Citas/AppointmentReminderButton.vue';
-import AdminScopeToggle from '@/components/ui/AdminScopeToggle.vue';
-import DataTablePagination from '@/components/ui/DataTablePagination.vue';
-import { useToast } from '@/composables/useToast';
-import { index } from '@/actions/App/Http/Controllers/CitaController';
+import { Head, router, usePoll } from "@inertiajs/vue3";
+import { computed, ref } from "vue";
+import { Search } from "lucide-vue-next";
+import Button from "primevue/button";
+import Column from "primevue/column";
+import DataTable from "primevue/datatable";
+import DatePicker from "primevue/datepicker";
+import InputText from "primevue/inputtext";
+import Select from "primevue/select";
+import Tag from "primevue/tag";
+import AppointmentReminderButton from "@/components/Citas/AppointmentReminderButton.vue";
+import AdminScopeToggle from "@/components/ui/AdminScopeToggle.vue";
+import DataTablePagination from "@/components/ui/DataTablePagination.vue";
+import { useToast } from "@/composables/useToast";
+import { index } from "@/actions/App/Http/Controllers/CitaController";
 
-import IconField from 'primevue/iconfield';
-import InputIcon from 'primevue/inputicon';
+import IconField from "primevue/iconfield";
+import InputIcon from "primevue/inputicon";
 
 interface Cita {
     id: number;
@@ -37,23 +37,23 @@ interface Cita {
 const props = defineProps<{
     citas: { data: Cita[] };
     role: string;
-    scope: 'all' | 'mine';
+    scope: "all" | "mine";
     fecha?: string;
 }>();
-usePoll(60000, { only: ['citas'] }, { keepAlive: true });
+usePoll(60000, { only: ["citas"] }, { keepAlive: true });
 const toast = useToast();
 const loading = ref<number | null>(null);
-const search = ref('');
+const search = ref("");
 const dateFilter = ref<Date | null>(
     props.fecha ? parseLocalDate(props.fecha) : null,
 );
 const page = ref(1);
 const pageSize = ref(10);
 const statusOptions = [
-    { label: 'Confirmada', value: 'confirmada' },
-    { label: 'Completada', value: 'completada' },
-    { label: 'Cancelada', value: 'cancelada' },
-    { label: 'No asistió', value: 'no_asistio' },
+    { label: "Confirmada", value: "confirmada" },
+    { label: "Completada", value: "completada" },
+    { label: "Cancelada", value: "cancelada" },
+    { label: "No asistió", value: "no_asistio" },
 ];
 
 const filtered = computed(() => {
@@ -64,7 +64,7 @@ const filtered = computed(() => {
 
         const services = cita.detalles
             ?.map((detalle) => detalle.servicio?.nombre)
-            .join(' ')
+            .join(" ")
             .toLowerCase();
 
         return [
@@ -95,11 +95,11 @@ const paginationLinks = computed(() =>
     })),
 );
 const scopeActionLabel = computed(() =>
-    props.scope === 'all' ? 'Ver mis citas' : 'Ver todas las citas',
+    props.scope === "all" ? "Ver mis citas" : "Ver todas las citas",
 );
 
 function parseLocalDate(value: string): Date | null {
-    const [year, month, day] = value.slice(0, 10).split('-').map(Number);
+    const [year, month, day] = value.slice(0, 10).split("-").map(Number);
 
     return year && month && day ? new Date(year, month - 1, day) : null;
 }
@@ -108,8 +108,8 @@ function formatLocalDate(value: Date | null): string | undefined {
     if (!value) return undefined;
 
     const year = value.getFullYear();
-    const month = String(value.getMonth() + 1).padStart(2, '0');
-    const day = String(value.getDate()).padStart(2, '0');
+    const month = String(value.getMonth() + 1).padStart(2, "0");
+    const day = String(value.getDate()).padStart(2, "0");
 
     return `${year}-${month}-${day}`;
 }
@@ -127,7 +127,7 @@ function updateDateFilter() {
             scope: props.scope,
         },
         {
-            only: ['citas', 'scope', 'fecha'],
+            only: ["citas", "scope", "fecha"],
             preserveState: true,
             preserveScroll: true,
             replace: true,
@@ -136,18 +136,19 @@ function updateDateFilter() {
 }
 
 function toggleScope() {
-    const scope = props.scope === 'all' ? 'mine' : 'all';
+    const scope = props.scope === "all" ? "mine" : "all";
     page.value = 1;
 
     router.get(
         index.url(),
         { fecha: formatLocalDate(dateFilter.value), scope },
         {
-            only: ['citas', 'scope', 'fecha'],
+            only: ["citas", "scope", "fecha"],
             preserveState: true,
             preserveScroll: true,
             replace: true,
-            onError: () => toast.error('No se pudo cambiar el filtro de citas.'),
+            onError: () =>
+                toast.error("No se pudo cambiar el filtro de citas."),
         },
     );
 }
@@ -158,9 +159,9 @@ function clearDateFilter() {
 }
 
 function statusSeverity(estado: string) {
-    if (estado === 'completada') return 'success';
-    if (estado === 'cancelada' || estado === 'no_asistio') return 'warn';
-    return estado === 'confirmada' ? 'info' : 'secondary';
+    if (estado === "completada") return "success";
+    if (estado === "cancelada" || estado === "no_asistio") return "warn";
+    return estado === "confirmada" ? "info" : "secondary";
 }
 
 function statusLabel(estado: string) {
@@ -178,13 +179,13 @@ function serviceNames(cita: Cita): string[] {
 }
 
 function services(cita: Cita): string {
-    return serviceNames(cita).join(', ') || 'Sin servicios';
+    return serviceNames(cita).join(", ") || "Sin servicios";
 }
 
 function errorMessage(error: unknown) {
     return error instanceof Error
         ? error.message
-        : 'No se pudo actualizar la cita.';
+        : "No se pudo actualizar la cita.";
 }
 
 async function updateStatus(cita: Cita, estado: string) {
@@ -193,14 +194,14 @@ async function updateStatus(cita: Cita, estado: string) {
 
     try {
         const response = await fetch(`/barbero/citas/${cita.id}/estado`, {
-            method: 'PATCH',
-            credentials: 'same-origin',
+            method: "PATCH",
+            credentials: "same-origin",
             headers: {
-                'Content-Type': 'application/json',
-                Accept: 'application/json',
-                'X-Requested-With': 'XMLHttpRequest',
-                'X-XSRF-TOKEN': decodeURIComponent(
-                    document.cookie.match(/XSRF-TOKEN=([^;]+)/)?.[1] ?? '',
+                "Content-Type": "application/json",
+                Accept: "application/json",
+                "X-Requested-With": "XMLHttpRequest",
+                "X-XSRF-TOKEN": decodeURIComponent(
+                    document.cookie.match(/XSRF-TOKEN=([^;]+)/)?.[1] ?? "",
                 ),
             },
             body: JSON.stringify({ estado }),
@@ -210,11 +211,11 @@ async function updateStatus(cita: Cita, estado: string) {
             const data = (await response.json().catch(() => null)) as {
                 message?: string;
             } | null;
-            throw new Error(data?.message ?? 'La solicitud fue rechazada.');
+            throw new Error(data?.message ?? "La solicitud fue rechazada.");
         }
 
         cita.estado = estado;
-        toast.success('Estado de la cita actualizado.');
+        toast.success("Estado de la cita actualizado.");
     } catch (error) {
         cita.estado = previousStatus;
         toast.error(errorMessage(error));
@@ -224,10 +225,10 @@ async function updateStatus(cita: Cita, estado: string) {
 }
 
 function formatFechaCita(fechaRaw: string): string {
-    if (!fechaRaw) return '';
+    if (!fechaRaw) return "";
     // Extrae solo YYYY-MM-DD por si viene con T00:00:00.000000Z
     const cleanDate = fechaRaw.slice(0, 10);
-    const [year, month, day] = cleanDate.split('-').map(Number);
+    const [year, month, day] = cleanDate.split("-").map(Number);
     const dateObj = new Date(year, month - 1, day);
 
     const hoy = new Date();
@@ -239,28 +240,34 @@ function formatFechaCita(fechaRaw: string): string {
         a.getMonth() === b.getMonth() &&
         a.getDate() === b.getDate();
 
-    const fechaCorta = new Intl.DateTimeFormat('es-BO', {
-        day: 'numeric',
-        month: 'short',
+    const fechaCorta = new Intl.DateTimeFormat("es-BO", {
+        day: "numeric",
+        month: "short",
     }).format(dateObj);
 
     if (esMismoDia(dateObj, hoy)) return `Hoy, ${fechaCorta}`;
     if (esMismoDia(dateObj, manana)) return `Mañana, ${fechaCorta}`;
 
-    return new Intl.DateTimeFormat('es-BO', {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short',
+    return new Intl.DateTimeFormat("es-BO", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
         year:
-            dateObj.getFullYear() !== hoy.getFullYear() ? 'numeric' : undefined,
+            dateObj.getFullYear() !== hoy.getFullYear() ? "numeric" : undefined,
     }).format(dateObj);
 }
 
 function formatHora(horaRaw: string): string {
-    if (!horaRaw) return '';
+    if (!horaRaw) return "";
     // Corta los segundos: "14:30:00" -> "14:30"
     return horaRaw.slice(0, 5);
 }
+
+
+const logCita = (cita:Cita) => {
+    console.log(cita)
+}
+
 </script>
 
 <template>
@@ -271,9 +278,9 @@ function formatHora(horaRaw: string): string {
                 <p class="mb-2 text-sm font-medium text-primary-base">Agenda</p>
                 <h1 class="text-3xl font-semibold tracking-tight">
                     {{
-                        role === 'admin' && props.scope === 'all'
-                            ? 'Gestión de citas'
-                            : 'Mis citas'
+                        role === "admin" && props.scope === "all"
+                            ? "Gestión de citas"
+                            : "Mis citas"
                     }}
                 </h1>
                 <p class="mt-2 text-muted-foreground">
@@ -328,7 +335,7 @@ function formatHora(horaRaw: string): string {
                     </div>
                     <span class="text-sm text-muted-foreground">
                         {{ filtered.length }}
-                        {{ filtered.length === 1 ? 'cita' : 'citas' }}
+                        {{ filtered.length === 1 ? "cita" : "citas" }}
                     </span>
                 </div>
 
@@ -356,7 +363,7 @@ function formatHora(horaRaw: string): string {
                     >
                         <template #body="{ data: cita }">
                             <p class="font-medium text-foreground">
-                                {{ cita.cliente?.nombre || 'Sin cliente' }}
+                                {{ cita.cliente?.nombre || "Sin cliente" }}
                             </p>
                             <p class="text-xs text-muted-foreground">
                                 {{ cita.cliente?.telefono }}
@@ -392,6 +399,21 @@ function formatHora(horaRaw: string): string {
                         <template #body="{ data: cita }">
                             <span class="text-muted-foreground">{{
                                 services(cita)
+                            }}</span>
+                        </template>
+                    </Column>
+
+                    <Column
+                        v-if="role === 'admin'"
+                        header="Barbero"
+                        :pt="{
+                            headerCell: { class: 'px-6 py-4' },
+                            bodyCell: { class: 'px-6 py-4 text-sm' },
+                        }"
+                    >
+                        <template #body="{ data: cita }">
+                            <span class="text-gray-200">{{
+                                cita.barbero?.name || 'barbero'
                             }}</span>
                         </template>
                     </Column>

@@ -27,7 +27,7 @@ class CitaController extends Controller
         $barberoId = $scope === 'mine' ? $user->id : null;
         $today = now()->toDateString();
 
-        $query = Cita::with(['cliente', 'detalles.servicio'])
+        $query = Cita::with(['cliente', 'detalles.servicio', 'barbero:id,name'])
             ->when($barberoId !== null, fn ($query) => $query->where('barbero_id', $barberoId))
             ->orderByRaw('CASE WHEN fecha_cita >= ? THEN 0 ELSE 1 END ASC', [$today])
             ->orderByRaw('CASE WHEN fecha_cita >= ? THEN fecha_cita END ASC', [$today])
