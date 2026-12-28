@@ -17,7 +17,7 @@ import { request } from '@/routes/password';
 defineOptions({
     layout: {
         title: 'Bienvenido de vuelta',
-        description: 'Ingresa a tu cuenta para reservar tu próximo corte',
+        description: 'Ingresa a tu cuenta para admnistrar tu negocio y clientes.',
     },
 });
 
@@ -73,7 +73,7 @@ const empresa = usePage().props.empresa;
         <!-- Passkey -->
         <PasskeyVerify />
 
-        <div class="my-6 flex items-center gap-3">
+        <!-- <div class="my-6 flex items-center gap-3">
             <span class="h-px flex-1 bg-border" />
             <span
                 class="text-xs tracking-wider text-muted-foreground uppercase"
@@ -81,7 +81,7 @@ const empresa = usePage().props.empresa;
                 o con tu correo
             </span>
             <span class="h-px flex-1 bg-border" />
-        </div>
+        </div> -->
 
         <Form
             v-bind="store.form()"
@@ -175,20 +175,6 @@ const empresa = usePage().props.empresa;
                     />
                     {{ processing ? 'Ingresando...' : 'Iniciar sesión' }}
                 </Button>
-            </div>
-
-            <!-- Registro -->
-            <div
-                class="rounded-xl border border-dashed border-border bg-muted/40 px-4 py-3 text-center text-sm text-muted-foreground"
-            >
-                ¿Primera vez con nosotros?
-                <TextLink
-                    :href="register()"
-                    :tabindex="6"
-                    class="font-semibold text-primary no-underline hover:text-primary-hover hover:underline"
-                >
-                    Crea tu cuenta
-                </TextLink>
             </div>
         </Form>
     </div>
